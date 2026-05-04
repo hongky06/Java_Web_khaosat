@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Danh sách thiết bị</title></head>
+<body>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Tên</th>
+        <th>Thương hiệu</th>
+        <th>Mã Model</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="d : ${devices}">
+        <td th:text="${d.deviceName}"></td>
+        <td th:text="${d.brand != null ? d.brand.name : 'N/A'}"></td>[cite: 1]
+        <td th:text="${d.modelCode}"></td>
+    </tr>
+    </tbody>
+</table>
+<div>
+    <a th:if="${currentPage > 0}" th:href="@{/devices(page=${currentPage - 1})}">Trước</a>
+    <span th:text="${currentPage + 1}"></span> / <span th:text="${totalPages}"></span>
+    <a th:if="${currentPage < totalPages - 1}" th:href="@{/devices(page=${currentPage + 1})}">Sau</a>
+</div>
+</body>
+</html>
